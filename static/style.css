@@ -173,8 +173,10 @@ button {
 }
 
 @media (width > 800px) {
-    body:has(.root-index) {
-        --scenery: clamp(10rem, 27vw, 65svh - 17rem);
+    body:has(.root-index)::after {
+        height: min(28vw, 56svh);
+        background-size: cover;
+        mask-image: linear-gradient(transparent, #0005 46%, black 80%);
     }
 }
 
