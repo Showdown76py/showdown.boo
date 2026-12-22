@@ -172,12 +172,18 @@ button {
     display: none;
 }
 
+@media (width > 800px) {
+    body:has(.root-index) {
+        --scenery: clamp(10rem, 27vw, 65svh - 17rem);
+    }
+}
+
 .root-index {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: min(100% - var(--edge) * 2, 68rem);
-    padding-block: clamp(4rem, 50svh - 18.5rem, 10rem) calc(var(--scenery) * 0.76);
+    padding-block: 4.5rem;
     gap: 5%;
 }
 
