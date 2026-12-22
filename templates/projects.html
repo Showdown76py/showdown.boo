@@ -1,96 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://kit.fontawesome.com/90581a28ff.js" crossorigin="anonymous"></script>
-    <script src="/static/js/theme.js" defer></script>
-    <link rel="stylesheet" href="/static/style.css">
-    <link rel="stylesheet" href="/static/projects.css">
-    <title>showdown.boo - Projects</title>
+{% extends "base.html" %}
 
-    <meta property="og:title" content="showdown.boo - Projects">
-    <meta property="og:description" content="french engineering student at INSA Rennes who writes too much python. security and AI on the side, Minecraft and CS2 when I should be doing either.">
-    <meta property="og:image" content="/static/image.png">
-    <meta property="og:url" content="https://showdown.boo">
-    <meta property="og:type" content="website">
-    <meta name="theme-color" content="#c9a2ff">
-</head>
-<body class="{{ theme if theme else "dark-theme" }}">
-    <div class="ambient" aria-hidden="true"></div>
-    <button class="theme-button" aria-label="Toggle theme">
-        <i id="theme-toggle-btn" class="fa-solid fa-moon"></i>
-    </button>
-    <main class="root-projects fade-in">
+{% block head %}
+    <link rel="stylesheet" href="/static/projects.css">
+{% endblock %}
+{% block title %}Projects – showdown.boo{% endblock %}
+{% block og_title %}showdown.boo - Projects{% endblock %}
+
+{% macro project(id, title, url, image=None, service='github') %}
+    <article id="{{ id }}" class="project">
+        <h3 id="{{ id }}-title">
+            {% if image %}<img src="/static/{{ image }}" width="48" height="48" alt="">{% endif %}
+            {{ title }}
+        </h3>
+        <p>{{ caller() }}</p>
+        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-describedby="{{ id }}-title">
+            {% if service != 'website' %}{{ icon(service) }}{% endif %}
+            {{ {'discord': 'Join Discord', 'github': 'View on GitHub', 'website': 'View Website'}[service] }}
+            {{ icon('arrow') }}
+        </a>
+    </article>
+{% endmacro %}
+
+{% block content %}
+    <main class="root-projects">
         <header class="top-bar">
-            <a id="back" href="/" aria-label="Back to home"><i class="fa-solid fa-arrow-left"></i></a>
-            <a class="wordmark-small" href="/">
-                <span class="text-main">showdown</span><span class="text-sub">.boo</span>
-            </a>
+            <a class="back" href="/" aria-label="Back to home">{{ icon('arrow') }}</a>
+            <a class="wordmark-small" href="/">showdown<span class="text-sub">.boo</span></a>
         </header>
+        <h1>Projects <img src="/static/shark.svg" width="84" height="48" alt=""></h1>
+        <p class="page-intro">Here's what I've been working on. Most of it is Discord bots and small tools, usually written in Python.</p>
 
         <section>
-            <h1 class="page-title">Projects</h1>
-            <p class="page-intro">Here's what I've been working on. Most of it is Discord bots and small tools, usually written in Python.</p>
+            <h2>{{ icon('folder') }} Currently maintained</h2>
+            <div class="project-box">
+                {% call project('copeai', 'CopeAI', 'https://discord.com/invite/6hkfnH9wuH', 'copeai.png', 'discord') %}
+                    Discord server that allows anyone to use most recent OpenAI models such as GPT-4o for free with low restrictions. Also has its own way to browse the web, independently from OpenAI.
+                {% endcall %}
+
+                {% call project('beaconmcp', 'BeaconMCP', 'https://github.com/Showdown76py/BeaconMCP', 'beaconmcp.webp') %}
+                    Remote MCP server that exposes a Proxmox VE cluster, the BMCs of its machines (iLO, IPMI) and SSH hosts as one authenticated endpoint. An AI assistant can diagnose a crash or power-cycle a frozen host without you opening four web UIs.
+                {% endcall %}
+
+                {% call project('hush', 'Hush', 'https://hush.showdown.boo/', 'hush.webp', 'website') %}
+                    A clean microphone for Discord, Zoom, Meet and OBS on macOS. It strips the music playing on your speakers out of your voice using Apple's echo cancellation, so you can keep listening without headphones. The first app to do this, and it's open-source!
+                {% endcall %}
+
+                {% call project('coreprotect', 'CoreProtect 🇫🇷', 'https://discord.gg/rDXrm58kQq', 'coreprotect.webp', 'discord') %}
+                    Customizable, complete but simplified Discord bot for communities, deployable on your own private instance. Only available in French.
+                {% endcall %}
+            </div>
         </section>
 
-        <h2 class="section-label">Currently maintained</h2>
-        <div class="project-box">
-            <div class="project" id="copeai">
-                <img class="project-img" src="https://cdn.discordapp.com/icons/1088231172292751533/66aee19888bd4b7f88ee954286ed0d71.png?size=2048" alt="CopeAI icon">
-                <div class="project-details">
-                    <p class="project-title">CopeAI</p>
-                    <p class="project-description">Discord server that allows anyone to use most recent OpenAI models such as GPT-4o for free with low restrictions. Also has its own way to browse the web, independently from OpenAI.</p>
-                    <footer><a target="_blank" rel="noopener noreferrer" class="nke" href="https://discord.com/invite/6hkfnH9wuH">Join Discord Server →</a></footer>
-                </div>
-            </div>
+        <section class="archived">
+            <h2>{{ icon('archive') }} Archived</h2>
+            <div class="project-box">
+                {% call project('univers-protect', 'Univers Account Protector for Discord', 'https://github.com/Showdown76py/discord-protector/') %}
+                    This project would connect on your Discord account and monitor any suspicious spam DMs, then warn you directly by text message.
+                {% endcall %}
 
-            <div class="project" id="beaconmcp">
-                <img class="project-img" src="/static/beaconmcp.webp" alt="BeaconMCP icon">
-                <div class="project-details">
-                    <p class="project-title">BeaconMCP</p>
-                    <p class="project-description">Remote MCP server that exposes a Proxmox VE cluster, the BMCs of its machines (iLO, IPMI) and SSH hosts as one authenticated endpoint. An AI assistant can diagnose a crash or power-cycle a frozen host without you opening four web UIs.</p>
-                    <footer><a target="_blank" rel="noopener noreferrer" class="nke" href="https://github.com/Showdown76py/BeaconMCP">View GitHub Project →</a></footer>
-                </div>
+                {% call project('teslaoverdiscord', 'Tesla Over Discord', 'https://github.com/Showdown76py/tesla-over-discord/') %}
+                    Check charging conditions, temperature and make your Tesla fart through Discord. CAUTION: this is not recommended and risky.
+                {% endcall %}
             </div>
-
-            <div class="project" id="hush">
-                <img class="project-img" src="/static/hush.webp" alt="Hush icon">
-                <div class="project-details">
-                    <p class="project-title">Hush</p>
-                    <p class="project-description">A clean microphone for Discord, Zoom, Meet and OBS on macOS. It strips the music playing on your speakers out of your voice using Apple's echo cancellation, so you can keep listening without headphones. The first app to do this, and it's open-source!</p>
-                    <footer><a target="_blank" rel="noopener noreferrer" class="nke" href="https://hush.showdown.boo/">View Website →</a></footer>
-                </div>
-            </div>
-
-            <div class="project" id="coreprotect">
-                <img class="project-img" src="https://cdn.discordapp.com/icons/1442792905793208374/2fa283534cba5badbeca58f721e485fb.webp?size=1024&quality=lossless" alt="CoreProtect icon">
-                <div class="project-details">
-                    <p class="project-title">CoreProtect 🇫🇷</p>
-                    <p class="project-description">Customizable, complete but simplified Discord bot for communities, deployable on your own private instance. Only available in French.</p>
-                    <footer><a target="_blank" rel="noopener noreferrer" class="nke" href="https://discord.gg/rDXrm58kQq">Join Discord Server →</a></footer>
-                </div>
-            </div>
-        </div>
-
-        <h2 class="section-label archived">Archived</h2>
-        <div class="project-box">
-            <div class="project is-archived" id="univers-protect">
-                <div class="project-details">
-                    <p class="project-title">Univers Account Protector for Discord</p>
-                    <p class="project-description">This project would connect on your Discord account and monitor any suspicious spam DMs, then warn you directly by text message.</p>
-                    <footer><a target="_blank" rel="noopener noreferrer" class="nke" href="https://github.com/Showdown76py/discord-protector/">View GitHub Project →</a></footer>
-                </div>
-            </div>
-
-            <div class="project is-archived" id="teslaoverdiscord">
-                <div class="project-details">
-                    <p class="project-title">Tesla Over Discord</p>
-                    <p class="project-description">Check charging conditons, temperature and make your Tesla fart through Discord. CAUTION: this is not recommended and risky.</p>
-                    <footer><a target="_blank" rel="noopener noreferrer" class="nke" href="https://github.com/Showdown76py/tesla-over-discord/">View GitHub Project →</a></footer>
-                </div>
-            </div>
-        </div>
+        </section>
     </main>
-</body>
-</html>
+{% endblock %}

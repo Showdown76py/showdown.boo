@@ -1,33 +1,14 @@
-function changeTimezone(date, ianatz) {
-    var invdate = new Date(date.toLocaleString('en-US', {
-      timeZone: ianatz
-    }));
-  
-    var diff = date.getTime() - invdate.getTime();
-  
-    return new Date(date.getTime() - diff); 
+const clock = document.getElementById('time');
+const parisTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Paris',
+    hour: '2-digit',
+    minute: '2-digit'
+});
+
+function updateTime() {
+    const now = new Date();
+    clock.textContent = parisTime.format(now);
+    setTimeout(updateTime, 60000 - now.getTime() % 60000);
 }
 
-function formatTime(date) {
-    return date.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-    });
-}
-
-var here = new Date();
-var there = changeTimezone(here, "Europe/Paris");
-document.getElementById("time").innerHTML = formatTime(there);
-
-var seconds = here.getSeconds();
-setInterval(function() {
-    seconds += 1;
-    if (seconds % 60 == 0) {
-        here = new Date();
-        there = changeTimezone(here, "Europe/Paris");
-        document.getElementById("time").innerHTML = formatTime(there);
-        seconds = here.getSeconds();
-    }
-}, 1000);
-
+updateTime();
