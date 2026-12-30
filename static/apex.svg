@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -32 164 164">
+  <defs>
+    <linearGradient id="apex" x1="0" y1="0" x2="0.88" y2="1">
+      <stop stop-color="#39C7FF"/><stop offset="0.55" stop-color="#1975FF"/><stop offset="1" stop-color="#1445EA"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#apex)">
+    <path d="M1 99 61 6Q64 1 70 1H84L43 65C61 47 89 43 108 42 79 49 51 66 40 99Z"/>
+    <path d="M86 10 101 35Q83 36 66 42ZM86 57Q97 51 110 48L140 99H109Z"/>
+  </g>
+</svg>

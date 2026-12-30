@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 
 {% block head %}
-    <link rel="stylesheet" href="/static/projects.css">
+    <link rel="stylesheet" href="/static/projects.css?v=2">
 {% endblock %}
 {% block title %}Projects – showdown.boo{% endblock %}
 {% block og_title %}showdown.boo - Projects{% endblock %}
 
-{% macro project(id, title, url, image=None, service='github') %}
-    <article id="{{ id }}" class="project">
+{% macro project(id, title, url, image=None, service='github', demo=None) %}
+    <article id="{{ id }}" class="project{% if demo %} with-demo{% endif %}">
         <h3 id="{{ id }}-title">
             {% if image %}<img src="/static/{{ image }}" width="48" height="48" alt="">{% endif %}
             {{ title }}
@@ -18,6 +18,10 @@
             {{ {'discord': 'Join Discord', 'github': 'View on GitHub', 'website': 'View Website'}[service] }}
             {{ icon('arrow') }}
         </a>
+        {% if demo %}
+            <video controls playsinline preload="none" aria-label="{{ demo }}"
+                   poster="/static/{{ id }}.webp" src="/static/{{ id }}.mp4" width="960" height="602"></video>
+        {% endif %}
     </article>
 {% endmacro %}
 
@@ -33,6 +37,10 @@
         <section>
             <h2>{{ icon('folder') }} Currently maintained</h2>
             <div class="project-box">
+                {% call project('apex', 'Apex', 'https://github.com/Showdown76py/Apex', 'apex.svg', demo='Apex driving through a roundabout in BeamNG.tech') %}
+                    I hooked up comma.ai’s openpilot model to BeamNG.tech to see how it handles Italian roads using camera images and a route. Pick a destination in your browser, then replay the drive to see where the car followed the predicted path and where it went off course.
+                {% endcall %}
+
                 {% call project('copeai', 'CopeAI', 'https://discord.com/invite/6hkfnH9wuH', 'copeai.png', 'discord') %}
                     Discord server that allows anyone to use most recent OpenAI models such as GPT-4o for free with low restrictions. Also has its own way to browse the web, independently from OpenAI.
                 {% endcall %}

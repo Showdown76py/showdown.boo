@@ -80,6 +80,37 @@
     transition: border-color 200ms;
 }
 
+.with-demo {
+    grid-column: 1 / -1;
+}
+
+.with-demo video {
+    width: 100%;
+    height: auto;
+    border-radius: 0.7rem;
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 801px) {
+    .project.with-demo {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        grid-template-rows: auto 1fr auto;
+        column-gap: 2rem;
+    }
+
+    .with-demo video {
+        grid-area: 1 / 2 / 4 / 3;
+        align-self: center;
+        margin-top: 0;
+        min-width: 0;
+    }
+
+    .with-demo a {
+        justify-self: start;
+    }
+}
+
 .project:hover, .project:focus-within {
     border-color: var(--frame-edge);
 }
