@@ -95,7 +95,7 @@
     font-weight: 700;
 }
 
-.with-demo video {
+.with-demo .demo {
     width: 100%;
     height: auto;
     border-radius: 0.7rem;
@@ -110,7 +110,7 @@
         column-gap: 2rem;
     }
 
-    .with-demo video {
+    .with-demo .demo {
         grid-area: 1 / 2 / 4 / 3;
         align-self: center;
         margin-top: 0;

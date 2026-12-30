@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block head %}
-    <link rel="stylesheet" href="/static/projects.css?v=3">
+    <link rel="stylesheet" href="/static/projects.css?v=4">
 {% endblock %}
 {% block title %}Projects – showdown.boo{% endblock %}
 {% block og_title %}showdown.boo - Projects{% endblock %}
@@ -19,8 +19,7 @@
             {{ icon('arrow') }}
         </a>
         {% if demo %}
-            <video controls playsinline preload="none" aria-label="{{ demo }}"
-                   poster="/static/{{ id }}.webp" src="/static/{{ id }}.mp4" width="960" height="602"></video>
+            <img class="demo" src="/static/{{ id }}.gif" alt="{{ demo }}" width="960" height="602">
         {% endif %}
     </article>
 {% endmacro %}
@@ -42,10 +41,6 @@
                     Can openpilot take the right exit at an Italian roundabout? I gave it a camera feed and a route in BeamNG.tech. Watch the AI drive, then replay the turn to compare its prediction with the path it took.
                 {% endcall %}
 
-                {% call project('copeai', 'CopeAI', 'https://discord.com/invite/6hkfnH9wuH', 'copeai.png', 'discord') %}
-                    Discord server that allows anyone to use most recent OpenAI models such as GPT-4o for free with low restrictions. Also has its own way to browse the web, independently from OpenAI.
-                {% endcall %}
-
                 {% call project('beaconmcp', 'BeaconMCP', 'https://github.com/Showdown76py/BeaconMCP', 'beaconmcp.webp') %}
                     Remote MCP server that exposes a Proxmox VE cluster, the BMCs of its machines (iLO, IPMI) and SSH hosts as one authenticated endpoint. An AI assistant can diagnose a crash or power-cycle a frozen host without you opening four web UIs.
                 {% endcall %}
@@ -63,6 +58,10 @@
         <section class="archived">
             <h2>{{ icon('archive') }} Archived</h2>
             <div class="project-box">
+                {% call project('copeai', 'CopeAI', 'https://discord.com/invite/6hkfnH9wuH', 'copeai.png', 'discord') %}
+                    Discord server that allows anyone to use most recent OpenAI models such as GPT-4o for free with low restrictions. Also has its own way to browse the web, independently from OpenAI.
+                {% endcall %}
+
                 {% call project('univers-protect', 'Univers Account Protector for Discord', 'https://github.com/Showdown76py/discord-protector/') %}
                     This project would connect on your Discord account and monitor any suspicious spam DMs, then warn you directly by text message.
                 {% endcall %}
