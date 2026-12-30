@@ -84,6 +84,17 @@
     grid-column: 1 / -1;
 }
 
+.project.with-demo p {
+    margin-top: 8px;
+}
+
+.with-demo small {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-weight: 700;
+}
+
 .with-demo video {
     width: 100%;
     height: auto;

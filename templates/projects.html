@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block head %}
-    <link rel="stylesheet" href="/static/projects.css?v=2">
+    <link rel="stylesheet" href="/static/projects.css?v=3">
 {% endblock %}
 {% block title %}Projects – showdown.boo{% endblock %}
 {% block og_title %}showdown.boo - Projects{% endblock %}
@@ -38,7 +38,8 @@
             <h2>{{ icon('folder') }} Currently maintained</h2>
             <div class="project-box">
                 {% call project('apex', 'Apex', 'https://github.com/Showdown76py/Apex', 'apex.svg', demo='Apex driving through a roundabout in BeamNG.tech') %}
-                    I hooked up comma.ai’s openpilot model to BeamNG.tech to see how it handles Italian roads using camera images and a route. Pick a destination in your browser, then replay the drive to see where the car followed the predicted path and where it went off course.
+                    <small>self-driving AI / simulation</small>
+                    Can openpilot take the right exit at an Italian roundabout? I gave it a camera feed and a route in BeamNG.tech. Watch the AI drive, then replay the turn to compare its prediction with the path it took.
                 {% endcall %}
 
                 {% call project('copeai', 'CopeAI', 'https://discord.com/invite/6hkfnH9wuH', 'copeai.png', 'discord') %}
